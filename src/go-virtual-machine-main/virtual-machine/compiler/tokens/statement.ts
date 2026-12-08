@@ -369,7 +369,7 @@ export class SwitchStatementToken extends Token {
   }
 
   override compileUnchecked(_compiler: Compiler): Type {
-    //! TODO: Implement.
+    //! TODO(#11): Implement.
     return new NoType()
   }
 }
@@ -384,7 +384,7 @@ export class SwitchCaseToken extends Token {
   }
 
   override compileUnchecked(_compiler: Compiler): Type {
-    //! TODO: Implement.
+    //! TODO(#11): Implement.
     return new NoType()
   }
 }

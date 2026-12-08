@@ -496,7 +496,7 @@ export class StructLiteralToken extends Token {
                 ] instanceof StoreStructFieldInstruction
               ) {
                 // continue on from previous index
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 let place = 0
                 for (let i = 0; i < index; i++) {
                   if (
@@ -550,7 +550,7 @@ export class StructLiteralToken extends Token {
                 }
               } else {
                 // handle the case of nested struct/array to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -583,7 +583,7 @@ export class StructLiteralToken extends Token {
                 ] instanceof StoreStructFieldInstruction
               ) {
                 // continue on from previous index
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -623,7 +623,7 @@ export class StructLiteralToken extends Token {
                 ] instanceof StoreArrayElementInstruction
               ) {
                 // continue on from previous index
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -659,7 +659,7 @@ export class StructLiteralToken extends Token {
                 }
               } else {
                 // handle the case of nested struct/array to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -698,7 +698,7 @@ export class StructLiteralToken extends Token {
           let hasKey = Object.keys(this.body.elements[i])[0] === 'key'
           let valueType = undefined
           // compile struct values separately if nested struct and outer struct is keyed
-          // TODO: Change this completely to handle nested structs/arrays correctly
+          // TODO(#44): Change this completely to handle nested structs/arrays correctly
           if (
             hasKey &&
             Object.values(this.body.elements[i])[1] instanceof LiteralValueToken
@@ -738,7 +738,7 @@ export class StructLiteralToken extends Token {
               ) {
                 // continue on from previous index and handle the case of nested struct/array
                 // to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -804,7 +804,7 @@ export class StructLiteralToken extends Token {
                 }
               } else {
                 // handle the case of nested struct/array to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -837,7 +837,7 @@ export class StructLiteralToken extends Token {
             this.body.elements[i] instanceof LiteralValueToken
           ) {
             // compile struct values separately if nested struct and outer struct is not keyed
-            // TODO: Change this completely to handle nested structs/arrays correctly
+            // TODO(#44): Change this completely to handle nested structs/arrays correctly
             const map = new Map<string, Type>()
             const names = [...struct.fields.values()]
             for (
@@ -873,7 +873,7 @@ export class StructLiteralToken extends Token {
               ) {
                 // continue on from previous index and handle the case of nested struct/array
                 // to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -909,7 +909,7 @@ export class StructLiteralToken extends Token {
                 }
               } else {
                 // handle the case of nested struct/array to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -1009,7 +1009,7 @@ export class StructLiteralToken extends Token {
           ) {
             if (hasKey) {
               // handle the case where fields are keyed
-              // TODO: Change this completely to handle nested structs/arrays correctly
+              // TODO(#44): Change this completely to handle nested structs/arrays correctly
               const index = [...struct.fields.keys()].indexOf(
                 Object.values(this.body.elements[i])[0].identifier,
               )
@@ -1019,7 +1019,7 @@ export class StructLiteralToken extends Token {
                 ] instanceof StoreStructFieldInstruction
               ) {
                 // continue on from previous index
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 let place = 0
                 for (let i = 0; i < index; i++) {
                   if (
@@ -1045,7 +1045,7 @@ export class StructLiteralToken extends Token {
                 if (place > 0) place--
                 if (
                   // handle the case of nested struct/array to remove excessive instructions
-                  // TODO: Change this completely to handle nested structs/arrays correctly
+                  // TODO(#44): Change this completely to handle nested structs/arrays correctly
                   !(fieldType instanceof ArrayType) &&
                   !(
                     compiler.instructions[
@@ -1075,7 +1075,7 @@ export class StructLiteralToken extends Token {
                 }
               } else {
                 // handle the case of nested struct/array to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -1124,7 +1124,7 @@ export class StructLiteralToken extends Token {
             } else {
               // continue on from previous index and handle the case of nested struct/array
               // to remove excessive instructions
-              // TODO: Change this completely to handle nested structs/arrays correctly
+              // TODO(#44): Change this completely to handle nested structs/arrays correctly
               if (
                 compiler.instructions[
                   compiler.instructions.length - 2
@@ -1170,7 +1170,7 @@ export class StructLiteralToken extends Token {
               ) {
                 // continue on from previous index and handle the case of nested struct/array
                 // to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
@@ -1206,7 +1206,7 @@ export class StructLiteralToken extends Token {
                 }
               } else {
                 // handle the case of nested struct/array to remove excessive instructions
-                // TODO: Change this completely to handle nested structs/arrays correctly
+                // TODO(#44): Change this completely to handle nested structs/arrays correctly
                 if (
                   !(fieldType instanceof ArrayType) &&
                   !(
