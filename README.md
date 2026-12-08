@@ -1,5 +1,7 @@
 # go-slang
 
+Documentation: <https://docs.sourceacademy.org>.
+
 This is an implementation of the language Go, which uses a Virtual Machine architecture and is written in TypeScript.
 
 The virtual machine is used to run programs written in Go. The basic implementation was written by Teow Hua Jun and Lim An Jun and the source code can be found [here](https://github.com/huajun07/go-virtual-machine).
@@ -8,7 +10,7 @@ After which, this project is further enhanced by bringing in more features.
 
 ## Usage
 
-This repository needs Node 24 (the version in `.node-version`; see the [Node.js version](https://github.com/source-academy/documentation/blob/main/app/developer/node-version.md) page).
+This repository needs Node 24 (the version in `.node-version`; see the [Node.js version](https://docs.sourceacademy.org/developer/node-version) page).
 
 To begin, we need to install the package manager `yarn`, which can be installed using another package manager `npm`.
 
