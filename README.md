@@ -8,6 +8,8 @@ After which, this project is further enhanced by bringing in more features.
 
 ## Usage
 
+This repository needs Node 24 (the version in `.node-version`; see the [Node.js version](https://github.com/source-academy/documentation/blob/main/app/developer/node-version.md) page).
+
 To begin, we need to install the package manager `yarn`, which can be installed using another package manager `npm`.
 
 ```sh

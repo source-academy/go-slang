@@ -1,6 +1,9 @@
 {
   "name": "go-virtual-machine",
   "description": "",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
