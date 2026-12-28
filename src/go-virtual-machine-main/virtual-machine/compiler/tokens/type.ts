@@ -130,7 +130,7 @@ export class MapTypeToken extends TypeToken {
   }
 
   override compileUnchecked(_compiler: Compiler): Type {
-    //! TODO: Implement.
+    //! TODO(#124): Implement.
     return new NoType()
   }
 }
