@@ -80,6 +80,7 @@
         ]
       }
     ],
+    "todo-needs-issue": "error",
     "simple-import-sort/exports": "error",
     "import/first": "error",
     "import/newline-after-import": "error",

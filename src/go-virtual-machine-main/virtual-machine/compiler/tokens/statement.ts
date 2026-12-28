@@ -73,7 +73,7 @@ export class AssignmentStatementToken extends Token {
   }
 
   override compileUnchecked(compiler: Compiler): Type {
-    // TODO: Custom Instructions to avoid recalculation?
+    // TODO(#124): Custom Instructions to avoid recalculation?
     for (let i = 0; i < this.right.length; i++) {
       let assignType: Type
       let left = this.left[i]
@@ -179,7 +179,7 @@ export class IncDecStatementToken extends Token {
   }
 
   override compileUnchecked(compiler: Compiler): Type {
-    // TODO: Custom Instructions to avoid recalculation?
+    // TODO(#124): Custom Instructions to avoid recalculation?
     this.expression.compile(compiler)
     this.pushInstruction(
       compiler,
@@ -287,7 +287,7 @@ export class FallthroughStatementToken extends Token {
   }
 
   override compileUnchecked(_compiler: Compiler): Type {
-    // TODO: Implement
+    // TODO(#124): Implement
     return new NoType()
   }
 }
@@ -655,7 +655,7 @@ export class CommunicationClauseToken extends Token {
             ),
           )
         } else {
-          // !TODO: Hacky see if better way to implement this
+          // !TODO(#124): Hacky see if better way to implement this
           this.body.unshift(
             new AssignmentStatementToken(
               this.sourceLocation,
