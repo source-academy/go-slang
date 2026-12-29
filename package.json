@@ -14,6 +14,7 @@
     "coverage": "npm run generate-parser && vitest --ui --config ./vitest.config.js",
     "test-coverage": "npm run generate-parser && vitest run --coverage --config ./vitest.config.js",
     "eject": "react-scripts eject",
+    "typecheck": "tsc --noEmit",
     "format:ci": "eslint ./ --ignore-path .gitignore --rulesdir eslint-rules && prettier . -c",
     "lint-no-fix": "eslint ./ --ignore-path .gitignore --rulesdir eslint-rules && prettier . -c",
     "lint": "eslint ./ --ignore-path .gitignore --rulesdir eslint-rules --fix && prettier . -c --write",
@@ -21,7 +22,7 @@
     "generate-parser-watch": "npx peggy --cache -m -w --format es -o src/go-virtual-machine-main/virtual-machine/compiler/golang_parser.js src/go-virtual-machine-main/virtual-machine/compiler/parser.peggy"
   },
   "author": "",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "dependencies": {
     "@babel/core": "^7.29.6",
     "@babel/plugin-syntax-flow": "^7.14.5",
@@ -86,7 +87,8 @@
     }
   },
   "resolutions": {
-    "webpack": "^5.104.1"
+    "webpack": "^5.104.1",
+    "websocket-driver": "^0.8.0"
   },
   "eslintConfig": {
     "extends": [

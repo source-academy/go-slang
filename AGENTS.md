@@ -5,6 +5,7 @@
 Use the scripts in `package.json`, not the tools directly. CI installs with Yarn (`corepack enable`). The Node version is in `.node-version`.
 
 - Format and lint: `yarn lint` fixes (ESLint, then Prettier); `yarn format:ci` only checks, and is what CI runs.
+- Type check: `yarn typecheck` (CI runs it).
 - Test: `yarn test` (Vitest, which watches in a terminal; use `yarn vitest run <path>` to run once; the script first generates the parser). CI runs `yarn test-coverage`.
 - Build: `yarn build`.
 - The parser `src/go-virtual-machine-main/virtual-machine/compiler/golang_parser.js` is generated from `parser.peggy` by `yarn generate-parser` (the test and build scripts run it). Change the grammar, never the generated file.
