@@ -14,6 +14,7 @@
     "coverage": "npm run generate-parser && vitest --ui --config ./vitest.config.js",
     "test-coverage": "npm run generate-parser && vitest run --coverage --config ./vitest.config.js",
     "eject": "react-scripts eject",
+    "typecheck": "tsc --noEmit",
     "format:ci": "eslint ./ --ignore-path .gitignore --rulesdir eslint-rules && prettier . -c",
     "lint-no-fix": "eslint ./ --ignore-path .gitignore --rulesdir eslint-rules && prettier . -c",
     "lint": "eslint ./ --ignore-path .gitignore --rulesdir eslint-rules --fix && prettier . -c --write",
