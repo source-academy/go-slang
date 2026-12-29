@@ -1,4 +1,3 @@
-# This file is copied from https://github.com/source-academy/js-slang/blob/master/.github/workflows/nodejs.yml
 # This workflow will do a clean install of node dependencies, build the source code and run tests
 # For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
 
@@ -20,8 +19,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-        with:
-          submodules: recursive
       - name: Check for package-lock.json
         run: |
           if [ -e package-lock.json ]; then
@@ -29,11 +26,6 @@ jobs:
             exit 1
           fi
           exit 0
-      - name: Install dependencies (apt)
-        run: |
-          sudo apt-get update && \
-          sudo apt-get install -y --no-install-recommends \
-          texlive texlive-fonts-extra texlive-lang-cjk latexmk latex-cjk-all
       # Has to be run before actions/setup-node.
       # See: https://github.com/actions/setup-node/issues/480
       - name: Enable corepack for Yarn
@@ -43,10 +35,10 @@ jobs:
         with:
           node-version-file: .node-version
           cache: yarn
-      - run: yarn install --immutable
+      - run: yarn install --frozen-lockfile
       - run: yarn build
       - run: yarn format:ci
-      - run: yarn eslint
+      - run: yarn typecheck
       - run: yarn test-coverage
         env:
           CI: true
