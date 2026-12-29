@@ -65,7 +65,7 @@ export class PrimaryExpressionToken extends Token {
   }
 
   override compileUnchecked(compiler: Compiler): Type {
-    // TODO: Figure what this does for non-trivial ops like array access and selector
+    // TODO(#123): Figure what this does for non-trivial ops like array access and selector
     let operandType = this.operand.compile(compiler)
     // special handling for unsafe.Offsetof since it needs to be a struct field
     let offsetof = false
@@ -507,7 +507,7 @@ export class BuiltinCallToken extends Token {
         }
       }
     }
-    // !TODO Make for slice
+    // !TODO(#123): Make for slice
     this.pushInstruction(compiler, new LoadChannelInstruction())
     return typeArg
   }

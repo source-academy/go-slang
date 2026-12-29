@@ -304,7 +304,6 @@ export class Heap {
       case TAG.FLAG:
         return new FlagNode(this, addr)
       default:
-        // return new UnassignedNode(this, addr)
         throw Error('Unknown Data Type')
     }
   }
@@ -544,7 +543,6 @@ export class Heap {
       ) {
         this.metadata.set_out_of_mem(true)
         const gen = this.metadata.get_gc_cycle()
-        //console.log("TRIGGERED BY OUT OF MEM")
         const message: WorkerToScheduler = {
           type: MessageType.GC,
           thread_id: local_thread.thread_id,
@@ -605,7 +603,6 @@ export class Heap {
         this.size - this.metadata.get_mem_left() >=
           this.metadata.get_gc_target_mem()
       ) {
-        //console.log("TRIGGERED BY GOGC")
         const message: WorkerToScheduler = {
           type: MessageType.GC,
           thread_id: local_thread.thread_id,
@@ -1106,7 +1103,6 @@ export class Heap {
 
   mark_and_sweep() {
     this.gc_profiler.start_pause()
-    // console.trace()
     // All root references
     const roots: number[] = [
       this.contexts.addr, // Current running program state
@@ -1200,7 +1196,6 @@ export class Heap {
   clone(addr: number) {
     const sz = 2 ** this.get_level(addr)
     const res = this.allocate(sz)
-    // console.log("clone", res)
     this.copy(res, addr)
     return res
   }

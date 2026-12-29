@@ -39,7 +39,7 @@ export class FunctionDeclarationToken extends Token {
     const [frame_idx, var_idx] = compiler.context.env.declare_var(
       this.name.identifier,
     )
-    //! TODO (P5): There is a double compilation of func.signature, once here and
+    //! TODO(#124): (P5) There is a double compilation of func.signature, once here and
     //! once in the func.compile() call. Not really an issue as compiling types has
     //! no side effects, but would be nice to fix.
     compiler.type_environment.addType(
@@ -76,7 +76,7 @@ export class TypeDeclarationToken extends DeclarationToken {
     // bind varType to identifier
     const { identifier, varType } = this
     if (identifier === undefined && varType === undefined) {
-      //! TODO (P5): Golang implements this as a syntax error. Unfortunately, our current parsing
+      //! TODO(#123): (P5) Golang implements this as a syntax error. Unfortunately, our current parsing
       //! is unable to detect this error. A correct parser should require one of them to be present.
       throw Error(
         'Either type(s) or name assignment(s) must be defined in type declaration.',
@@ -109,7 +109,7 @@ export class ShortVariableDeclarationToken extends DeclarationToken {
   override compileUnchecked(compiler: Compiler): Type {
     const { identifiers, varType, expressions } = this
     if (varType === undefined && expressions === undefined) {
-      //! TODO (P5): Golang implements this as a syntax error. Unfortunately, our current parsing
+      //! TODO(#123): (P5) Golang implements this as a syntax error. Unfortunately, our current parsing
       //! is unable to detect this error. A correct parser should require one of them to be present.
       throw Error(
         'Either variable type or assignment value(s) must be defined in variable declaration.',
@@ -126,7 +126,7 @@ export class ShortVariableDeclarationToken extends DeclarationToken {
     // Compile and add identifiers to type environment.
     if (expressions) {
       /*
-      // TODO: Modify to recognise multiple return values from function calls
+      // TODO(#123): Modify to recognise multiple return values from function calls
       if (identifiers.length !== expressions.length) {
         throw Error(
           `Assignment mismatch: ${identifiers.length} variable(s) but ${expressions.length} value(s).`,
@@ -310,7 +310,7 @@ export class VariableDeclarationToken extends DeclarationToken {
   override compileUnchecked(compiler: Compiler): Type {
     const { identifiers, varType, expressions } = this
     if (varType === undefined && expressions === undefined) {
-      //! TODO (P5): Golang implements this as a syntax error. Unfortunately, our current parsing
+      //! TODO(#123): (P5) Golang implements this as a syntax error. Unfortunately, our current parsing
       //! is unable to detect this error. A correct parser should require one of them to be present.
       throw Error(
         'Either variable type or assignment value(s) must be defined in variable declaration.',
@@ -327,7 +327,7 @@ export class VariableDeclarationToken extends DeclarationToken {
     // Compile and add identifiers to type environment.
     if (expressions) {
       /*
-      // TODO: Modify to recognise multiple return values from function calls
+      // TODO(#123): Modify to recognise multiple return values from function calls
       if (identifiers.length !== expressions.length) {
         throw Error(
           `Assignment mismatch: ${identifiers.length} variable(s) but ${expressions.length} value(s).`,
@@ -469,7 +469,7 @@ export class ConstantDeclarationToken extends DeclarationToken {
 
   override compileUnchecked(compiler: Compiler): Type {
     /**
-     * TODO: Handle Const separately, several different methods
+     * TODO(#123): Handle Const separately, several different methods
      *  1. Runtime Const and const tag to variable to make it immutable
      *  2. Compile Time Const: Replace each reference to variable with Expression Token
      *  3. Compile Time Const: Evaluate Expression Token literal value and replace each reference (Golang only allow compile time const)
