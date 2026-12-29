@@ -17,15 +17,15 @@ import { SaveStackNode } from '../virtual-machine/heap/types/saveStack'
 import { StateInfo } from '../virtual-machine/runtime/debugger'
 import { DebuggerV2 } from '../virtual-machine/runtime/debuggerV2'
 import {
+  clearLocalThread,
+  setLocalThread,
+} from '../virtual-machine/runtime/localThread'
+import {
   MessageType,
   WorkerToScheduler,
 } from '../virtual-machine/runtime/message'
 import { ProcessV2Status } from '../virtual-machine/runtime/processV2'
 import { Thread } from '../virtual-machine/runtime/thread'
-import {
-  clearLocalThread,
-  setLocalThread,
-} from '../virtual-machine/runtime/worker'
 
 type RunResult = {
   output?: string

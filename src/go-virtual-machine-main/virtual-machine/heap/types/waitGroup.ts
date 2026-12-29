@@ -1,7 +1,7 @@
+import { local_thread } from '../../runtime/localThread'
 import { MessageType, WorkerToScheduler } from '../../runtime/message'
 import { Process } from '../../runtime/process'
 import { ProcessV2 } from '../../runtime/processV2'
-import { local_thread } from '../../runtime/worker'
 import { Heap, TAG } from '..'
 
 import { BaseNode } from './base'

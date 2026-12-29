@@ -1,3 +1,4 @@
+import { createBuffer } from './buffer'
 import { GCPHASE } from '.'
 
 const FIELD_COUNT = 8
@@ -38,7 +39,7 @@ export class MetaData {
   }
 
   static create(size: number, gc_heap_min: number, word_size = 4) {
-    const sab = new SharedArrayBuffer(FIELD_COUNT * word_size)
+    const sab = createBuffer(FIELD_COUNT * word_size)
     const metadata = new MetaData(sab, word_size)
     metadata.set_mem_left(size)
     metadata.set_gc_phase(GCPHASE.INVALID)

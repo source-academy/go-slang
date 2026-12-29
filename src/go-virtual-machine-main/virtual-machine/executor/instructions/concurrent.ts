@@ -9,10 +9,10 @@ import {
 import { FuncNode, MethodNode } from '../../heap/types/func'
 import { IntegerNode } from '../../heap/types/primitives'
 import { StructNode } from '../../heap/types/struct'
+import { local_thread } from '../../runtime/localThread'
 import { MessageType, WorkerToScheduler } from '../../runtime/message'
 import { Process } from '../../runtime/process'
 import { ProcessV2 } from '../../runtime/processV2'
-import { local_thread } from '../../runtime/worker'
 import { BoolType } from '../typing/bool_type'
 import { StringType } from '../typing/string_type'
 

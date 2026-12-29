@@ -2,6 +2,7 @@ import * as seedrandom from 'seedrandom'
 
 import { CompileData } from '../virtual-machine'
 import parser from '../virtual-machine/compiler/parser'
+import { insertSemicolons } from '../virtual-machine/compiler/semicolons'
 import {
   SourceFileTokens,
   TokenLocation,
@@ -27,42 +28,6 @@ type RunResult = {
     details?: Error | string
   }
   visualData: StateInfo[]
-}
-
-function insertSemicolons(input: string): string {
-  const autoInsertTokens = [
-    /^[*&]?[a-zA-Z_][a-zA-Z0-9_]*$/,
-    /^[0-9]+$/,
-    /^[0-9]+\.[0-9]*$/,
-    /^0x[0-9a-fA-F]+$/,
-    /^0b[01]+$/,
-    /^0o[0-7]+$/,
-    /^".*"$/,
-    /^'.*'$/,
-    /^`[^`]*`$/,
-    /[)\]}]$/,
-    /(\+\+|--)\s*$/,
-    /\b(break|continue|fallthrough|return)$/,
-  ]
-  const lines = input.split('\n')
-  const resultLines = lines.map((line) => {
-    const trimmed = line.trim()
-    if (
-      trimmed === '' ||
-      trimmed.endsWith(';') ||
-      trimmed.endsWith('{') ||
-      trimmed.startsWith('//')
-    ) {
-      return line
-    }
-    const tokens = trimmed.split(/\s+/)
-    const lastToken = tokens[tokens.length - 1]
-    const shouldInsert = autoInsertTokens.some((rule) =>
-      typeof rule === 'string' ? rule === lastToken : rule.test(lastToken),
-    )
-    return shouldInsert ? line + ';' : line
-  })
-  return resultLines.join('\n')
 }
 
 function runCodeSync(

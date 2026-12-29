@@ -1,6 +1,6 @@
 // For internal structures not meant to be used by the user program
 
-import { local_thread } from '../../runtime/worker'
+import { local_thread } from '../../runtime/localThread'
 import { gc_heap } from '../../runtime/workerGC'
 import { Heap, TAG } from '..'
 

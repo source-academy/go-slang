@@ -29,3 +29,4 @@ build-storybook.log
 
 # generated parser
 **/golang_parser.js
+dist

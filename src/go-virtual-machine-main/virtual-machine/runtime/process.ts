@@ -208,8 +208,8 @@ export class Process {
       }
     } catch (err) {
       console.warn(err)
-      let errorMessage: string | undefined = undefined
-      if (err instanceof Error) errorMessage = 'Execution Error: ' + err.message
+      const errorMessage =
+        'Execution Error: ' + (err instanceof Error ? err.message : String(err))
 
       return {
         stdout: 'An Error Occurred!',

@@ -1,0 +1,42 @@
+name: Build and deploy the Go conductor evaluator
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the evaluator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      # Has to be run before actions/setup-node.
+      # See: https://github.com/actions/setup-node/issues/480
+      - run: corepack enable
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn build:conductor
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/conductor/
+
+  deploy:
+    needs: build
+    name: Deploy to GitHub Pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

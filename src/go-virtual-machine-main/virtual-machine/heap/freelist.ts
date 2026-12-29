@@ -1,3 +1,5 @@
+import { createBuffer } from './buffer'
+
 export class Freelist {
   array: SharedArrayBuffer
   word_size: number
@@ -14,7 +16,7 @@ export class Freelist {
   }
 
   static create(max_level: number, word_size = 4) {
-    const sab = new SharedArrayBuffer(max_level * word_size)
+    const sab = createBuffer(max_level * word_size)
     const freelist = new Freelist(sab, word_size)
     for (let i = 0; i < max_level; i++) freelist.set_value(i, -1)
     return freelist

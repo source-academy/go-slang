@@ -1,3 +1,5 @@
+import { createBuffer } from './buffer'
+
 const bytes_in_int = 4 // Number of bytes in int
 const bits_in_byte = 8 // Number of bits in byte
 const bits_in_int = bytes_in_int * bits_in_byte
@@ -30,7 +32,7 @@ export class Memory {
    * @returns New instance of memory with new shared array buffer
    */
   static create(size: number, word_size = 4) {
-    const sab = new SharedArrayBuffer(size * word_size)
+    const sab = createBuffer(size * word_size)
     return new Memory(sab, word_size)
   }
 

@@ -7,7 +7,8 @@ Use the scripts in `package.json`, not the tools directly. CI installs with Yarn
 - Format and lint: `yarn lint` fixes (ESLint, then Prettier); `yarn format:ci` only checks, and is what CI runs.
 - Type check: `yarn typecheck` (CI runs it).
 - Test: `yarn test` (Vitest, which watches in a terminal; use `yarn vitest run <path>` to run once; the script first generates the parser). CI runs `yarn test-coverage`.
-- Build: `yarn build`.
+- Build: `yarn build` (the React application).
+- The Conductor evaluator for the Source Academy Playground is in `src/conductor`. `yarn build:conductor` bundles it to `dist/conductor/GoEvaluator.js`, and `yarn test:conductor` builds and tests the bundle; CI runs it, and pushes to `main` publish it. It runs the single-threaded runtime, without `SharedArrayBuffer`.
 - The parser `src/go-virtual-machine-main/virtual-machine/compiler/golang_parser.js` is generated from `parser.peggy` by `yarn generate-parser` (the test and build scripts run it). Change the grammar, never the generated file.
 - In a git worktree, run `yarn install` there first.
 

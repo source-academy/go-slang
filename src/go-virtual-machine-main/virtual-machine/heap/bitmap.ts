@@ -1,3 +1,5 @@
+import { createBuffer } from './buffer'
+
 export class BitMap {
   array: SharedArrayBuffer
   word_size: number
@@ -12,7 +14,7 @@ export class BitMap {
   }
 
   static create(size: number, word_size = 4) {
-    const sab = new SharedArrayBuffer(size * word_size)
+    const sab = createBuffer(size * word_size)
     return new BitMap(sab, word_size)
   }
 

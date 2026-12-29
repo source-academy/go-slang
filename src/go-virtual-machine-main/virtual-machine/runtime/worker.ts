@@ -62,21 +62,13 @@ import { StructType } from '../executor/typing/struct_type'
 import { Heap } from '../heap'
 
 import { DebuggerV2 } from './debuggerV2'
+import { local_thread, setLocalThread } from './localThread'
 import { MessageType, SchedulerToWorker } from './message'
 import { Thread } from './thread'
 
-export let local_thread: Thread
-
-export function setLocalThread(t: Thread) {
-  local_thread = t
-}
-
-export function clearLocalThread() {
-  local_thread = undefined as unknown as Thread
-}
-
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-;(globalThis as any).onmessage = (event: MessageEvent<SchedulerToWorker>) => {
+const workerScope = globalThis as any
+workerScope.onmessage = (event: MessageEvent<SchedulerToWorker>) => {
   const type = event.data.type
   switch (type) {
     case MessageType.START: {
@@ -114,15 +106,17 @@ export function clearLocalThread() {
       }
       heap.debugger = debug
 
-      local_thread = new Thread(
-        thread_id,
-        runqueue,
-        instrs,
-        heap,
-        debug,
-        deterministic,
-        visualmode,
-        main_goroutine_addr,
+      setLocalThread(
+        new Thread(
+          thread_id,
+          runqueue,
+          instrs,
+          heap,
+          debug,
+          deterministic,
+          visualmode,
+          main_goroutine_addr,
+        ),
       )
       local_thread.run()
       break

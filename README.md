@@ -8,6 +8,10 @@ The virtual machine is used to run programs written in Go. The basic implementat
 
 After which, this project is further enhanced by bringing in more features.
 
+## Source Academy
+
+The language runs in the Source Academy Playground as a [Conductor](https://github.com/source-academy/conductor) evaluator. See `src/conductor`.
+
 ## Usage
 
 This repository needs Node 24 (the version in `.node-version`; see the [Node.js version](https://docs.sourceacademy.org/developer/node-version) page).
