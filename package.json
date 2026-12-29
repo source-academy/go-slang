@@ -87,7 +87,8 @@
     }
   },
   "resolutions": {
-    "webpack": "^5.104.1"
+    "webpack": "^5.104.1",
+    "websocket-driver": "^0.8.0"
   },
   "eslintConfig": {
     "extends": [
