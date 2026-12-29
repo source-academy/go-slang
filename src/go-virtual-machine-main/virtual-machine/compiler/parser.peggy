@@ -124,7 +124,7 @@ decimal_digits = decimal_digit ("_"? decimal_digit)*
 hex_digits     = hex_digit     ("_"? hex_digit)*
 
 //* Floating-point Literals
-//! TODO (P5): Support hexadecimal floating points.
+//! TODO(#121): (P5) Support hexadecimal floating points.
 float_lit = number:$decimal_float_lit { return FloatLiteralToken.fromSource(location(), number); }
 
 decimal_float_lit = decimal_digits "." decimal_digits? decimal_exponent? /
@@ -132,14 +132,14 @@ decimal_float_lit = decimal_digits "." decimal_digits? decimal_exponent? /
                     "." decimal_digits decimal_exponent?
 decimal_exponent  = [eE] ("+" / "-")? decimal_digits
 
-//! TODO (P5): Support imaginary literals.
-//! TODO (P3): Support rune literals.
+//! TODO(#121): (P5) Support imaginary literals.
+//! TODO(#121): (P3) Support rune literals.
 
 //* String Literals
 string_lit             = raw_string_lit / interpreted_string_lit
 raw_string_lit         = "`" str:$[^`]* "`" { return StringLiteralToken.fromSourceRaw(location(), str) }
 interpreted_string_lit = '"' str:$[^\n"]* '"' { return StringLiteralToken.fromSourceInterpreted(location(), str) }
-//! TODO (P3): Interpreted string literals should interpret rune literals.
+//! TODO(#121): (P3) Interpreted string literals should interpret rune literals.
 
 
 
@@ -148,7 +148,7 @@ interpreted_string_lit = '"' str:$[^\n"]* '"' { return StringLiteralToken.fromSo
 //* =============== Types ===============
 // Note: `TypeName TypeArgs?` is reduced to `TypeName` as generics are not supported.
 Type     = @TypeLit / TypeName / "(" _ Type _ ")"
-//! TODO (P1): Support qualified identifiers for TypeName.
+//! TODO(#122): (P1) Support qualified identifiers for TypeName.
 TypeName = @QualifiedIdent /
            (iden:identifier
            { return PrimitiveTypeToken.isPrimitive(iden.identifier)
@@ -222,13 +222,13 @@ StatementList = (_ @Statement _ ";"?)*
 
 
 //* =============== Declarations and Scope ===============
-//! TODO (P5): Tokenize TypeDecl.
+//! TODO(#122): (P5) Tokenize TypeDecl.
 Declaration  = ConstDecl / TypeDecl / VarDecl
-//! TODO (P4): Tokenize MethodDecl.
+//! TODO(#122): (P4) Tokenize MethodDecl.
 TopLevelDecl = Declaration / FunctionDecl / MethodDecl
 
 //* Constant Declarations
-//! TODO (P5): Multiple declarations (optionally semicolon-separated) is not supported.
+//! TODO(#122): (P5) Multiple declarations (optionally semicolon-separated) is not supported.
 ConstDecl      = "const" _ @ConstSpec
 ConstSpec      = identifiers:IdentifierList _ rest:(
                     varType:Type? _ "=" _ expressions:ExpressionList
@@ -250,7 +250,7 @@ TypeParamDecl  = IdentifierList _ TypeConstraint
 TypeConstraint = TypeElem
 
 //* Variable Declarations
-//! TODO (P5): Multiple declarations (optionally semicolon-separated) is not supported.
+//! TODO(#122): (P5) Multiple declarations (optionally semicolon-separated) is not supported.
 VarDecl = "var" _ @VarSpec
 VarSpec = identifiers:IdentifierList _ rest:(
             varType:Type expressions:(_ "=" _ @(ExpressionList / &CompositeLitContext CompositeLit))? 
@@ -285,8 +285,8 @@ Receiver   = Parameters
 // OperandName [ TypeArgs ] is excluded as generics are not supported
 Operand     = Literal / OperandName / "(" _ @Expression _ ")"
 Literal     = BasicLit / CompositeLit / FunctionLit
-//! TODO (P3): Add support for imaginary_lit.
-//! TODO (P5): Add support for rune_lit.
+//! TODO(#121): (P3) Add support for imaginary_lit.
+//! TODO(#121): (P5) Add support for rune_lit.
 BasicLit    = float_lit / int_lit / string_lit
 OperandName = identifier / QualifiedIdent
 
@@ -310,7 +310,7 @@ Element      = Expression / LiteralValue
 FunctionLit = "func" _ signature:Signature _ body:FunctionBody { return new FunctionLiteralToken(location(), signature, body) }
 
 //* Primary Expressions
-//! TODO (P5): MethodExpr and Conversion are not supported.
+//! TODO(#122): (P5) MethodExpr and Conversion are not supported.
 PrimaryExpr     = operand:(@BuiltinCall / @Operand) _ rest:PrimaryExprModifier* { return new PrimaryExpressionToken(location(), operand, rest) }
 // This PrimaryExprTerm is added to fix left recursion.
 PrimaryExprModifier = Selector / Index / Slice / TypeAssertion / Arguments
@@ -388,7 +388,7 @@ Conversion = Type _ "(" _ Expression _ ")" _ ","? _ ")"
 
 //* =============== Statements ===============
 //* Statements
-//! TODO (P5): LabeledStmt, GotoStmt are not tokenized as they're probably not so important.
+//! TODO(#122): (P5) LabeledStmt, GotoStmt are not tokenized as they're probably not so important.
 //!            Note that labels do not work for now.
 Statement  = Declaration / LabeledStmt / SimpleStmt /
 	           GoStmt / ReturnStmt / BreakStmt / ContinueStmt / GotoStmt /
@@ -439,7 +439,7 @@ ExprCaseClause = "case" _ "default" _ ":" _ statements:StatementList { return ne
 // TypeSwitchCase  = "case" _ TypeList / "default"
 
 //* For Statements
-//! TODO (P4): Support RangeClause in ForStmt.
+//! TODO(#122): (P4) Support RangeClause in ForStmt.
 ForStmt   = "for" _
             clause:(ForClause /
                     cond:Condition { return {init: undefined, cond, post: undefined }}
@@ -478,11 +478,11 @@ ReturnStmt = "return" _ returns:ExpressionList?
              { return new ReturnStatementToken(location(), returns) }
 
 //* Break Statements
-//! TODO (P5): Labels are not tokenized.
+//! TODO(#122): (P5) Labels are not tokenized.
 BreakStmt = "break" _ Label? { return new BreakStatementToken(location()) }
 
 //* Continue Statements
-//! TODO (P5): Labels are not tokenized.
+//! TODO(#122): (P5) Labels are not tokenized.
 ContinueStmt = "continue" _ Label? { return new ContinueStatementToken(location()) }
 
 //* Goto Statements

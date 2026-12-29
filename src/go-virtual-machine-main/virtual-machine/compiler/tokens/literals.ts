@@ -181,7 +181,7 @@ export class LiteralValueToken extends Token {
     )
   }
 
-  //! TODO (P5): It is extremely weird to define a separate compilation method,
+  //! TODO(#124): (P5) It is extremely weird to define a separate compilation method,
   //! but we need the extra type information here. How to fix this?
   compileWithType(compiler: Compiler, type: Type) {
     if (type instanceof ArrayType) {
