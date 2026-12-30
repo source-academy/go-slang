@@ -74,6 +74,8 @@ There are also fundamental changes implemented, such as:
 
 More features will be implemented as time passes.
 
+The pipeline, the supported features and the memory system are described in [docs/implementation.md](docs/implementation.md).
+
 ## Additional Resources on Go
 
 We recommend the [Tour of Go](https://go.dev/tour/welcome/1), which is written by the developers of the language themselves. It introduces the various elements of the programming language as well as their syntaxes, as the syntaxes may differ quite greatly from other programming languages.
